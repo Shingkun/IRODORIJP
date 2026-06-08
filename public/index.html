@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IRODORI A1 日語學習</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">入門 A1 / 繁體中文</p>
+        <div class="title-row">
+          <h1>IRODORI 生活的日語</h1>
+          <button class="icon-button" id="showExtrasButton" type="button" title="附加音頻" aria-label="附加音頻">♪</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="lesson-panel" aria-label="課程列表">
+        <div class="panel-heading">
+          <h2>課程</h2>
+          <span id="courseStats">載入中</span>
+        </div>
+        <div class="lesson-list" id="lessonList"></div>
+      </aside>
+
+      <section class="study-panel" aria-live="polite">
+        <div class="lesson-hero">
+          <div class="lesson-copy">
+            <p class="eyebrow" id="activeLessonMeta">選擇課程</p>
+            <h2 id="activeLessonTitle">載入教材中...</h2>
+          </div>
+          <div class="lesson-actions">
+            <a class="text-button" id="pdfLink" href="#" target="_blank" rel="noreferrer">開啟 PDF</a>
+            <button class="text-button" id="togglePdfButton" type="button">顯示可點擊 PDF</button>
+            <button class="text-button" id="resetProgressButton" type="button">重設本課進度</button>
+          </div>
+        </div>
+
+        <div class="pdf-frame is-hidden" id="pdfFrameWrap">
+          <div class="pdf-toolbar">
+            <span>點擊頁面中的音頻編號播放對應音頻</span>
+          </div>
+          <div class="pdf-pages" id="pdfPages" aria-label="可點擊 PDF 音頻標識"></div>
+        </div>
+
+        <div class="player-bar">
+          <div class="now-playing">
+            <span id="nowCode"></span>
+            <strong id="nowTitle">尚未選擇音頻</strong>
+            <div class="time-progress" aria-label="播放進度">
+              <span class="time-label" id="timeLabel">00:00 / 00:00</span>
+              <div class="time-track" aria-hidden="true">
+                <span id="timeFill"></span>
+              </div>
+            </div>
+          </div>
+          <div class="player-controls">
+            <button class="icon-button" id="prevButton" type="button" title="上一條" aria-label="上一條">‹</button>
+            <button class="icon-button play-button" id="playButton" type="button" title="播放" aria-label="播放">▶</button>
+            <button class="icon-button" id="nextButton" type="button" title="下一條" aria-label="下一條">›</button>
+            <label class="toggle-control">
+              <input id="loopToggle" type="checkbox">
+              <span>循環</span>
+            </label>
+            <label class="select-control">
+              <span>速度</span>
+              <select id="speedSelect">
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1x</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+              </select>
+            </label>
+          </div>
+          <audio id="audioPlayer" preload="metadata"></audio>
+        </div>
+
+        <div class="audio-grid" id="audioGrid"></div>
+      </section>
+    </main>
+
+    <dialog class="extras-dialog" id="extrasDialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">未歸類</p>
+          <h2>附加音頻</h2>
+        </div>
+        <button class="icon-button" id="closeExtrasButton" type="button" title="關閉" aria-label="關閉">×</button>
+      </div>
+      <div class="audio-grid compact" id="extrasGrid"></div>
+    </dialog>
+
+    <script src="./data/manifest.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

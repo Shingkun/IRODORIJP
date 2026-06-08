@@ -1,0 +1,6 @@
+.DS_Store
+source-materials/
+*.log
+node_modules/
+__pycache__/
+*.pyc
