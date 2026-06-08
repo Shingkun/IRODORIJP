@@ -427,8 +427,9 @@ a {
 .audio-actions {
   display: grid;
   grid-template-columns: 34px 34px;
-  grid-template-rows: 34px 34px;
+  grid-template-rows: 34px 1fr 34px;
   gap: 5px;
+  align-self: stretch;
 }
 
 .audio-actions .icon-button {
@@ -439,6 +440,8 @@ a {
 
 .done-button {
   grid-column: 2;
+  grid-row: 3;
+  align-self: end;
 }
 
 .done-button.is-done {
